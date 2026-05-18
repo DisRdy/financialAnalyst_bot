@@ -2,8 +2,15 @@
 Configuration settings for AI Financial Advisor
 """
 import os
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
+
+# Keep status output printable on Windows consoles that default to cp1252.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 # Load environment variables
 load_dotenv()
